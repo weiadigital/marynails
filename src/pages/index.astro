@@ -1,0 +1,157 @@
+---
+/**
+ * T3 — Precio Al Frente · Mary Nails
+ * Intención: "El cliente decide por precio — dárselo de inmediato"
+ * Sector: nail_salon
+ * Energía: 3 (Equilibrada) · Formalidad: 3 (Profesional)
+ * Headline: Patrón B — Beneficio + Lugar
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroMinimal from '../components/HeroMinimal.astro';
+import ServiciosList from '../components/ServiciosList.astro';
+import SocialProofResenas from '../components/SocialProofResenas.astro';
+import ContactoWhatsApp from '../components/ContactoWhatsApp.astro';
+import Footer from '../components/Footer.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+
+// ─── DATOS DEL CLIENTE ────────────────────────────────────────────────────────
+
+const negocio = {
+  nombre:      'Mary Nails – Diseño y Aplicación de Uñas',
+  descripcion: 'Especialista en uñas acrílicas, gel y diseños personalizados en Tláhuac, CDMX',
+  telefono:    '5544231890',
+  whatsapp:    '5544231890',
+  direccion:   'Calle Hugonotes, Col. Miguel Hidalgo, Tláhuac, CDMX',
+  ciudad:      'Tláhuac, CDMX',
+  cp:          '13200',
+  horario:     'Lunes a viernes 10:00–20:00 h | Sábados 10:00–16:00 h | Domingos con cita previa',
+  tipoSchema:  'BeautySalon',
+  email:       undefined,
+  tieneDireccion: true,
+  redes: [
+    { nombre: 'Instagram', url: 'https://instagram.com/marynails.cdmx' },
+    { nombre: 'Facebook', url: 'https://facebook.com/MaryNailsDisenodeUnas' },
+  ],
+};
+
+const seo = {
+  titulo:      'Uñas acrílicas y gel en Tláhuac | Mary Nails',
+  descripcion: 'Diseños de uñas acrílicas, gelish y pedicura spa en Tláhuac, CDMX. Primera aplicación de acrílico con diseño en dos dedos gratis. Agenda tu cita.',
+  canonicalUrl: 'https://marynails.weia.digital',
+  ogImagen:    'https://marynails.weia.digital/og-default.jpg',
+};
+
+const tokens = {
+  tokenPrimary:  'oklch(65% 0.18 350)',
+  tokenSurface:  'oklch(98% 0.005 350)',
+  tokenText:     'oklch(20% 0.02 350)',
+  tokenCta:      'oklch(65% 0.18 350)',
+};
+
+// Perfil de movimiento — Energía 3 → 'fluid'
+const motionProfile = 'fluid' as 'subtle' | 'fluid' | 'expressive';
+
+const fuentes = {
+  heading: 'Playfair Display',
+  body:    'Inter',
+};
+
+// ─── CONTENIDO ────────────────────────────────────────────────────────────────
+
+const hero = {
+  titulo:    'Uñas impecables en Tláhuac, desde $80',
+  subtitulo: 'Acrílico, gelish, pedicura spa y diseños personalizados',
+  badge:     'Primera aplicación de acrílico: diseño en 2 dedos gratis',
+  ctaTexto:  'Agenda tu cita',
+  ctaUrl:    `https://api.whatsapp.com/send?phone=521${negocio.whatsapp}&text=${encodeURIComponent('Hola, vi tu página y quiero agendar una cita')}`,
+};
+
+// LISTA COMPLETA de servicios con precios
+const servicios = [
+  { nombre: 'Gelish (esmalte semipermanente)', precio: 180, descripcion: 'Manos o pies, gran variedad de colores' },
+  { nombre: 'Manicura Rusa', precio: 250, descripcion: 'Limpieza profunda con técnica de cutícula' },
+  { nombre: 'Uñas de Acrílico (set básico)', precio: 400, descripcion: 'Un solo color, incluye limado y sellado' },
+  { nombre: 'Retiro de acrílico o gel', precio: 80, descripcion: 'Retiro seguro sin dañar la uña natural' },
+  { nombre: 'Diseño a mano alzada', precio: 30, descripcion: 'Desde $30 por uña — flores, líneas, abstracto' },
+  { nombre: 'Efectos especiales', precio: 100, descripcion: 'Espejo, aurora, holográfico — $100 adicionales' },
+  { nombre: 'Pedicura Spa', precio: 350, descripcion: 'Exfoliación, masaje, esmaltado completo' },
+  { nombre: 'Mantenimiento / Relleno', precio: 250, descripcion: 'Para mantener tus acrílicas perfectas' },
+];
+
+const resenas: { nombre: string; texto: string; estrellas: number }[] = [
+  // SOLO reales — pendientes de obtener del cliente
+];
+
+// Google Maps embed — pendiente URL del cliente
+const mapsEmbed = '[URL_MAPS_PENDIENTE]';
+
+const gtmId = '[GTM-XXXXXXX]';
+---
+
+{gtmId && <GoogleTagManager gtmId={gtmId} />}
+
+<BaseLayout
+  titulo={seo.titulo}
+  descripcion={seo.descripcion}
+  canonicalUrl={seo.canonicalUrl}
+  ogImagen={seo.ogImagen}
+  schema={{
+    nombre:      negocio.nombre,
+    descripcion: negocio.descripcion,
+    telefono:    negocio.telefono,
+    direccion:   negocio.direccion,
+    ciudad:      negocio.ciudad,
+    cp:          negocio.cp,
+    horario:     negocio.horario,
+    tipoNegocio: negocio.tipoSchema,
+  }}
+  telefono={negocio.whatsapp}
+  mensajeWa={`Hola, vi tu página y quiero agendar una cita`}
+  {...tokens}
+  motionProfile={motionProfile}
+  fuenteHeading={fuentes.heading}
+  fuenteBody={fuentes.body}
+>
+  {/* ── SECCIÓN 1: Hero compacto — precio en badge ── */}
+  <HeroMinimal
+    titulo={hero.titulo}
+    subtitulo={hero.subtitulo}
+    badge={hero.badge}
+    ctaTexto={hero.ctaTexto}
+    ctaUrl={hero.ctaUrl}
+  />
+
+  {/* ── SECCIÓN 2: PRECIOS — INMEDIATAMENTE después del hero ── */}
+  <ServiciosList
+    servicios={servicios}
+    titulo="Nuestros precios"
+  />
+
+  {/* ── SECCIÓN 3: Testimonios (solo si hay reales) ── */}
+  {resenas.length > 0 && (
+    <SocialProofResenas
+      reseñas={resenas}
+      titulo="Clientes satisfechos"
+    />
+  )}
+
+  {/* ── SECCIÓN 4: Ubicación y horario ── */}
+  {negocio.tieneDireccion && (
+    <ContactoWhatsApp
+      telefono={negocio.whatsapp}
+      direccion={negocio.direccion}
+      horario={negocio.horario}
+      titulo="¿Dónde estamos?"
+      googleMapsEmbed={mapsEmbed}
+    />
+  )}
+
+  {/* ── SECCIÓN 5: Footer ── */}
+  <Footer
+    negocio={negocio.nombre}
+    direccion={negocio.tieneDireccion ? negocio.direccion : negocio.ciudad}
+    telefono={negocio.telefono}
+    redes={negocio.redes}
+  />
+</BaseLayout>

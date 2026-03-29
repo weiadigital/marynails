@@ -1,0 +1,32 @@
+---
+/**
+ * aviso-de-privacidad.astro — Mary Nails
+ * LFPDPPP 2025 — Secretaría de Anticorrupción y Buen Gobierno
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AvisoPrivacidad from '../components/AvisoPrivacidad.astro';
+---
+
+<BaseLayout
+  titulo="Aviso de Privacidad"
+  descripcion="Aviso de privacidad y protección de datos personales de Mary Nails – Diseño y Aplicación de Uñas, en cumplimiento con la LFPDPPP."
+  schema={{
+    nombre: 'Mary Nails – Diseño y Aplicación de Uñas',
+    descripcion: 'Especialista en uñas acrílicas, gel y diseños personalizados en Tláhuac, CDMX',
+    telefono: '5544231890',
+    direccion: 'Calle Hugonotes, Col. Miguel Hidalgo, Tláhuac, CDMX',
+    ciudad: 'Tláhuac, CDMX',
+    tipoNegocio: 'BeautySalon',
+  }}
+  telefono="5544231890"
+  mensajeWa="Hola, tengo una pregunta sobre el aviso de privacidad"
+>
+  <AvisoPrivacidad
+    negocio="Mary Nails – Diseño y Aplicación de Uñas"
+    domicilio="Calle Hugonotes, Col. Miguel Hidalgo, Tláhuac, CDMX"
+    email="contacto@marynails.com"
+    telefono="55 4423 1890"
+    usaIA={false}
+    nombreIA=""
+  />
+</BaseLayout>
